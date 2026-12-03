@@ -371,3 +371,13 @@ html.ficha-on,html.menu-on{overflow:hidden}
   .yak{height:auto}.yak-palco{position:relative;height:auto;min-height:100svh}
   .yak-passos li{grid-template-rows:auto 1fr}.yak-passos li>span>span{opacity:1}.yak-passos li:not(.ativo){display:grid}.yak-passos b{color:var(--papel)}
 }
+
+/* entrega e pagamento (só EU): três números grandes, como os dados da ficha */
+.entrega{margin-top:clamp(56px,6vw,90px)}
+.entrega-g{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
+.entrega-g>div{border-top:1px solid rgba(242,237,228,.22);padding-top:clamp(18px,1.6vw,24px)}
+.entrega-g dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa)}
+.entrega-g dd{margin:14px 0 0;font-size:clamp(34px,3.6vw,56px);font-weight:300;line-height:1;letter-spacing:-.02em;color:var(--papel);white-space:nowrap}
+.entrega-g dd span{color:var(--latao,#c59a5c);padding:0 .18em}
+.entrega-g p{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--nevoa);max-width:34ch}
+@media (max-width:720px){.entrega-g{grid-template-columns:1fr;gap:26px}.entrega-g dd{font-size:38px}}
