@@ -24,7 +24,7 @@
     { n: '07', nome: 'Pneumatic filling machine', c: 'nab', v: 1800, p: 1450, vid: 1 },
     { n: '08', nome: 'Pack loading machine, 2 rows', sub: 'layout 10–10 pcs', c: 'ukl', v: 500, p: 1750, vid: 1 },
     { n: '09', nome: 'Pack loading machine, 3 rows', sub: 'layout 7–6–7 pcs', c: 'ukl', v: 500, p: 1700, vid: 1 },
-    { n: '10', nome: 'Pack loading machine, 3 rows', sub: 'layout 7–6–7 pcs', c: 'ukl', v: 500, p: 1700, vid: 1 },
+    { n: '10', nome: 'Pack loading machine, 3 rows', sub: 'layout 7–6–7 pcs', c: 'ukl', v: 500, p: 1550, vid: 1 },
     { n: '11', nome: 'Wrapping machine', sub: 'wraps the pack in film', c: 'pak', v: 500, p: 2300, vid: 1 },
     { n: '12', nome: 'Shredder hopper', sub: '24 V auger · two motors', c: 'aks', v: 0, p: 500 },
   ];
