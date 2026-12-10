@@ -374,7 +374,7 @@ function quadro(now) {
   // rótulo do passo ativo, preso ao ponto 3D
   const mostra = L && p > -0.02 && p < 1.0 && ent > 0.9;
   if (mostra) {
-    if (L.k !== etqK) { etqK = L.k; etq3d.lastChild.textContent = ETQ[L.k][0]; etq3d._w = etq3d.offsetWidth; }
+    if (L.k !== etqK) { etqK = L.k; etq3d.lastChild.textContent = (window.t || String)(ETQ[L.k][0]); etq3d._w = etq3d.offsetWidth; }
     v3.set(...ETQ[L.k][1]); mq.localToWorld(v3); v3.project(camera);
     const px = Math.min(W - (etq3d._w || 120) - 6, Math.round(((v3.x + 1) / 2) * W)), py = Math.round(((1 - v3.y) / 2) * H);
     if (px !== etqX || py !== etqY) { etqX = px; etqY = py; etq3d.style.transform = `translate(${px - 5}px,${py - 5}px)`; }
