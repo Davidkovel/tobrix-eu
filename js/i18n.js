@@ -1,10 +1,10 @@
 /* TOBRIX EU — language by visitor IP (Cloudflare /cdn-cgi/trace), fallback browser language.
-   EN is the source text; PL / SL / RO are looked up by the English string.
+   EN is the source text; PL / SL / RO / ES / EL / CS are looked up by the English string.
    Order: ?lang=xx > manual choice (localStorage) > country of IP > browser language > EN. */
 (function () {
-  var SUP = ['en', 'pl', 'sl', 'ro'];
-  var PAIS = { PL: 'pl', SI: 'sl', RO: 'ro', MD: 'ro' };
-  var LOC = { en: 'en-GB', pl: 'pl-PL', sl: 'sl-SI', ro: 'ro-RO' };
+  var SUP = ['en', 'pl', 'sl', 'ro', 'es', 'el', 'cs'];
+  var PAIS = { PL: 'pl', SI: 'sl', RO: 'ro', MD: 'ro', ES: 'es', AD: 'es', GR: 'el', CY: 'el', CZ: 'cs' };
+  var LOC = { en: 'en-GB', pl: 'pl-PL', sl: 'sl-SI', ro: 'ro-RO', es: 'es-ES', el: 'el-GR', cs: 'cs-CZ' };
   var ok = function (l) { return SUP.indexOf(l) >= 0 ? l : null; };
   var ler = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var guardar = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -119,11 +119,115 @@
     'Piston · nozzle': ['Tłok · dysza', 'Bat · šoba', 'Piston · duză'],
     'Tray': ['Taca', 'Pladenj', 'Tavă']
   };
+  // [es, el, cs]
+  var D2 = {
+    'TOBRIX · Cigarette tube filling machines': ['TOBRIX · Máquinas para llenar tubos de cigarrillos', 'TOBRIX · Μηχανές γεμίσματος σωληναρίων τσιγάρων', 'TOBRIX · Stroje na plnění cigaretových dutinek'],
+    'Cigarette tube filling machines up to 8,000 pcs/h, pack loading, wrapping machines, shredder hopper. Service, repair and spare parts. Delivery across Europe. TOBRIX.': ['Máquinas para llenar tubos de cigarrillos de hasta 8.000 uds./h, encajetilladoras, envolvedoras, tolva con desmenuzador. Servicio técnico, reparación y repuestos. Envío a toda Europa. TOBRIX.', 'Μηχανές γεμίσματος σωληναρίων έως 8.000 τεμ./ώρα, μηχανές τοποθέτησης σε πακέτα, μηχανές περιτύλιξης, χοάνη με θρυμματιστή. Σέρβις, επισκευές και ανταλλακτικά. Αποστολή σε όλη την Ευρώπη. TOBRIX.', 'Stroje na plnění cigaretových dutinek až 8 000 ks/h, stroje na plnění krabiček, balicí stroje, zásobník s drtičem. Servis, opravy a náhradní díly. Doprava po celé Evropě. TOBRIX.'],
+    'Skip to catalogue': ['Ir al catálogo', 'Μετάβαση στον κατάλογο', 'Přejít na katalog'],
+    'Sections': ['Secciones', 'Ενότητες', 'Sekce'],
+    'Machines': ['Máquinas', 'Μηχανές', 'Stroje'],
+    'How it works': ['Cómo funciona', 'Πώς λειτουργεί', 'Jak to funguje'],
+    'Service': ['Servicio', 'Σέρβις', 'Servis'],
+    'Video': ['Vídeo', 'Βίντεο', 'Video'],
+    'TOBRIX, back to top': ['TOBRIX, volver arriba', 'TOBRIX, επιστροφή στην αρχή', 'TOBRIX, zpět nahoru'],
+    'Menu': ['Menú', 'Μενού', 'Menu'],
+    'Catalogue': ['Catálogo', 'Κατάλογος', 'Katalog'],
+    'Delivery': ['Envío', 'Αποστολή', 'Doprava'],
+    'Contact': ['Contacto', 'Επικοινωνία', 'Kontakt'],
+    'Language': ['Idioma', 'Γλώσσα', 'Jazyk'],
+    'From tube': ['Del tubo', 'Από το σωληνάριο', 'Od dutinky'],
+    'to pack.': ['a la cajetilla.', 'στο πακέτο.', 'po krabičku.'],
+    'Tube filling and packing machines.': ['Máquinas para llenar tubos y empaquetar.', 'Μηχανές γεμίσματος σωληναρίων και συσκευασίας.', 'Stroje na plnění dutinek a balení.'],
+    'Up to 8,000 tubes per hour. In stock, delivered across Europe.': ['Hasta 8.000 tubos por hora. En stock, con envío a toda Europa.', 'Έως 8.000 σωληνάρια την ώρα. Σε απόθεμα, με αποστολή σε όλη την Ευρώπη.', 'Až 8 000 dutinek za hodinu. Skladem, s doručením po celé Evropě.'],
+    'Choose a machine': ['Elegir máquina', 'Επιλέξτε μηχανή', 'Vyberte stroj'],
+    'Next': ['Siguiente', 'Επόμενο', 'Další'],
+    'Previous': ['Anterior', 'Προηγούμενο', 'Předchozí'],
+    'How the machine works · No. 01': ['Cómo funciona la máquina · N.º 01', 'Πώς λειτουργεί η μηχανή · Αρ. 01', 'Jak stroj funguje · Č. 01'],
+    '8,000': ['8.000', '8.000', '8 000'],
+    'Tobacco into the hopper.': ['Tabaco en la tolva.', 'Καπνός στη χοάνη.', 'Tabák do zásobníku.'],
+    'Pour tobacco into the clear hopper on top — the machine does the rest.': ['Echa el tabaco en la tolva transparente de arriba: la máquina hace el resto.', 'Ρίξτε τον καπνό στη διάφανη χοάνη στο πάνω μέρος — η μηχανή κάνει τα υπόλοιπα.', 'Nasypte tabák do průhledného zásobníku nahoře — zbytek udělá stroj.'],
+    'The auger feeds it.': ['El sinfín lo alimenta.', 'Ο κοχλίας τον τροφοδοτεί.', 'Šnek ho podává.'],
+    'The auger loosens the tobacco and feeds it evenly into the filling chamber.': ['El sinfín suelta el tabaco y lo lleva de forma uniforme a la cámara de llenado.', 'Ο κοχλίας αφρατεύει τον καπνό και τον οδηγεί ομοιόμορφα στον θάλαμο γεμίσματος.', 'Šnek tabák nakypří a rovnoměrně ho podává do plnicí komory.'],
+    'Tube onto the nozzle.': ['Tubo en la boquilla.', 'Σωληνάριο στο ακροφύσιο.', 'Dutinka na trysku.'],
+    'The machine takes an empty tube from the magazine and slides it onto the nozzle.': ['La máquina toma un tubo vacío del cargador y lo coloca en la boquilla.', 'Η μηχανή παίρνει ένα άδειο σωληνάριο από την αποθήκη και το περνά στο ακροφύσιο.', 'Stroj vezme prázdnou dutinku ze zásobníku a nasune ji na trysku.'],
+    'The piston fills it.': ['El pistón lo llena.', 'Το έμβολο το γεμίζει.', 'Píst ji naplní.'],
+    'The piston pushes tobacco through the nozzle — the tube fills firmly and evenly.': ['El pistón empuja el tabaco por la boquilla: el tubo se llena firme y uniforme.', 'Το έμβολο σπρώχνει τον καπνό μέσα από το ακροφύσιο — το σωληνάριο γεμίζει σφιχτά και ομοιόμορφα.', 'Píst protlačí tabák tryskou — dutinka se naplní pevně a rovnoměrně.'],
+    'Done — into the tray.': ['Listo: a la bandeja.', 'Έτοιμο — στον δίσκο.', 'Hotovo — do zásobníku.'],
+    'The cigarette drops into the tray and the counter adds it. Up to 8,000 per hour — one every 0.45 s.': ['El cigarrillo cae en la bandeja y el contador lo suma. Hasta 8.000 por hora: uno cada 0,45 s.', 'Το τσιγάρο πέφτει στον δίσκο και ο μετρητής το προσθέτει. Έως 8.000 την ώρα — ένα κάθε 0,45 δευτ.', 'Cigareta spadne do zásobníku a počítadlo ji přičte. Až 8 000 za hodinu — jedna každých 0,45 s.'],
+    'in stock.': ['en stock.', 'σε απόθεμα.', 'skladem.'],
+    'Tap a machine: output, price in euros, video in action and ordering in one touch.': ['Toca una máquina: producción, precio en euros, vídeo en funcionamiento y pedido con un toque.', 'Πατήστε σε μια μηχανή: απόδοση, τιμή σε ευρώ, βίντεο λειτουργίας και παραγγελία με ένα άγγιγμα.', 'Klepněte na stroj: výkon, cena v eurech, video v provozu a objednávka jedním dotykem.'],
+    'Machine type': ['Tipo de máquina', 'Τύπος μηχανής', 'Typ stroje'],
+    'All': ['Todas', 'Όλες', 'Vše'],
+    'Filling': ['Llenado', 'Γέμισμα', 'Plnění'],
+    'Pack loading': ['Encajetillado', 'Τοποθέτηση σε πακέτα', 'Plnění krabiček'],
+    'Wrapping': ['Envoltura', 'Περιτύλιξη', 'Balení do fólie'],
+    'Hopper': ['Tolva', 'Χοάνη', 'Zásobník'],
+    'Machines in action': ['Máquinas en funcionamiento', 'Μηχανές σε λειτουργία', 'Stroje v provozu'],
+    'in action.': ['en marcha.', 'σε λειτουργία.', 'v provozu.'],
+    'Videos, scroll sideways': ['Vídeos, desliza hacia el lado', 'Βίντεο, κύλιση στο πλάι', 'Videa, posouvejte do strany'],
+    'Previous video': ['Vídeo anterior', 'Προηγούμενο βίντεο', 'Předchozí video'],
+    'Next video': ['Vídeo siguiente', 'Επόμενο βίντεο', 'Další video'],
+    'Price, stock, delivery to the EU': ['Precio, stock, envío a la UE', 'Τιμή, απόθεμα, αποστολή στην ΕΕ', 'Cena, sklad, doprava do EU'],
+    'One message': ['Un mensaje', 'Ένα μήνυμα', 'Jedna zpráva'],
+    'tells you everything.': ['y lo sabes todo.', 'και μαθαίνετε τα πάντα.', 'a víte všechno.'],
+    'Message us on WhatsApp with the machine number from the catalogue.': ['Escríbenos por WhatsApp con el número de la máquina del catálogo.', 'Στείλτε μας μήνυμα στο WhatsApp με τον αριθμό της μηχανής από τον κατάλογο.', 'Napište nám na WhatsApp číslo stroje z katalogu.'],
+    'Office': ['Oficina', 'Γραφείο', 'Kancelář'],
+    'After the purchase, we stay close': ['Después de la compra, seguimos cerca', 'Και μετά την αγορά, είμαστε δίπλα σας', 'I po koupi jsme nablízku'],
+    'Service and repair': ['Servicio técnico y reparación', 'Σέρβις και επισκευή', 'Servis a opravy'],
+    'Spare parts in stock': ['Repuestos en stock', 'Ανταλλακτικά σε απόθεμα', 'Náhradní díly skladem'],
+    'Matched to your volume': ['A la medida de tu producción', 'Ανάλογα με τον όγκο σας', 'Podle vašeho objemu'],
+    'Delivery and payment': ['Envío y pago', 'Αποστολή και πληρωμή', 'Doprava a platba'],
+    'Shipping': ['Envío', 'Αποστολή', 'Doprava'],
+    'Door to door, anywhere in Europe.': ['Puerta a puerta, a cualquier lugar de Europa.', 'Από πόρτα σε πόρτα, οπουδήποτε στην Ευρώπη.', 'Od dveří ke dveřím, kamkoli v Evropě.'],
+    'Terms': ['Condiciones', 'Όροι', 'Podmínky'],
+    '100% upfront': ['100% por adelantado', '100% προκαταβολή', '100% předem'],
+    'Full payment before the machine ships.': ['Pago completo antes del envío de la máquina.', 'Πλήρης εξόφληση πριν από την αποστολή της μηχανής.', 'Plná platba před odesláním stroje.'],
+    'We accept': ['Aceptamos', 'Δεχόμαστε', 'Přijímáme'],
+    'Tether, bank transfer or Western Union.': ['Tether, transferencia bancaria o Western Union.', 'Tether, τραπεζικό έμβασμα ή Western Union.', 'Tether, bankovní převod nebo Western Union.'],
+    'Top': ['Arriba', 'Πάνω', 'Nahoru'],
+    'Video in action': ['Vídeo en funcionamiento', 'Βίντεο λειτουργίας', 'Video v provozu'],
+    'Output': ['Producción', 'Απόδοση', 'Výkon'],
+    'pcs/h': ['uds./h', 'τεμ./ώρα', 'ks/h'],
+    'Price': ['Precio', 'Τιμή', 'Cena'],
+    'Payment': ['Pago', 'Πληρωμή', 'Platba'],
+    '100% before shipping': ['100% antes del envío', '100% πριν την αποστολή', '100% před odesláním'],
+    'Close': ['Cerrar', 'Κλείσιμο', 'Zavřít'],
+    'No.': ['N.º', 'Αρ.', 'Č.'],
+    'details': ['detalles', 'λεπτομέρειες', 'podrobnosti'],
+    'Details and order': ['Detalles y pedido', 'Λεπτομέρειες και παραγγελία', 'Podrobnosti a objednávka'],
+    'Details →': ['Detalles →', 'Λεπτομέρειες →', 'Podrobnosti →'],
+    'Price on request': ['Precio a consultar', 'Τιμή κατόπιν αιτήματος', 'Cena na dotaz'],
+    'on request': ['a consultar', 'κατόπιν αιτήματος', 'na dotaz'],
+    'ask': ['consultar', 'ρωτήστε', 'dotaz'],
+    'Mechanical filling machine': ['Llenadora mecánica', 'Μηχανική μηχανή γεμίσματος', 'Mechanický plnicí stroj'],
+    'Pneumatic filling machine': ['Llenadora neumática', 'Πνευματική μηχανή γεμίσματος', 'Pneumatický plnicí stroj'],
+    'Pack loading machine, 2 rows': ['Encajetilladora, 2 filas', 'Μηχανή τοποθέτησης σε πακέτα, 2 σειρές', 'Stroj na plnění krabiček, 2 řady'],
+    'Pack loading machine, 3 rows': ['Encajetilladora, 3 filas', 'Μηχανή τοποθέτησης σε πακέτα, 3 σειρές', 'Stroj na plnění krabiček, 3 řady'],
+    'Wrapping machine': ['Envolvedora', 'Μηχανή περιτύλιξης', 'Balicí stroj'],
+    'Shredder hopper': ['Tolva con desmenuzador', 'Χοάνη με θρυμματιστή', 'Zásobník s drtičem'],
+    'layout 10–10 pcs': ['disposición 10–10 uds.', 'διάταξη 10–10 τεμ.', 'rozložení 10–10 ks'],
+    'layout 7–6–7 pcs': ['disposición 7–6–7 uds.', 'διάταξη 7–6–7 τεμ.', 'rozložení 7–6–7 ks'],
+    'wraps the pack in film': ['envuelve la cajetilla en film', 'τυλίγει το πακέτο με μεμβράνη', 'balí krabičku do fólie'],
+    '24 V auger · two motors': ['sinfín 24 V · dos motores', 'κοχλίας 24 V · δύο μοτέρ', 'šnek 24 V · dva motory'],
+    'Cigarette tube filling machine': ['Llenadora de tubos de cigarrillos', 'Μηχανή γεμίσματος σωληναρίων', 'Stroj na plnění cigaretových dutinek'],
+    'Loading into packs': ['Encajetillado', 'Τοποθέτηση σε πακέτα', 'Plnění do krabiček'],
+    'Film wrapping': ['Envoltura en film', 'Περιτύλιξη με μεμβράνη', 'Balení do fólie'],
+    'Accessory for all machines': ['Accesorio para todas las máquinas', 'Αξεσουάρ για όλες τις μηχανές', 'Příslušenství ke všem strojům'],
+    'Fills ready-made tubes with tobacco. You pour tobacco into the hopper, the machine feeds each tube onto the nozzle and fills it — the operator only stacks the finished cigarettes.': ['Llena con tabaco tubos ya hechos. Echas el tabaco en la tolva, la máquina coloca cada tubo en la boquilla y lo llena: el operario solo apila los cigarrillos terminados.', 'Γεμίζει έτοιμα σωληνάρια με καπνό. Ρίχνετε τον καπνό στη χοάνη, η μηχανή περνά κάθε σωληνάριο στο ακροφύσιο και το γεμίζει — ο χειριστής απλώς στοιβάζει τα έτοιμα τσιγάρα.', 'Plní hotové dutinky tabákem. Tabák nasypete do zásobníku, stroj nasadí každou dutinku na trysku a naplní ji — obsluha jen skládá hotové cigarety.'],
+    'Lays finished cigarettes in rows, just like in an original pack — into a pack or a zip bag. Goes after the filling machine.': ['Coloca los cigarrillos terminados en filas, como en una cajetilla original: en cajetilla o en bolsa zip. Va después de la llenadora.', 'Τοποθετεί τα έτοιμα τσιγάρα σε σειρές, όπως σε αυθεντικό πακέτο — σε πακέτο ή σακουλάκι zip. Μπαίνει μετά τη μηχανή γεμίσματος.', 'Skládá hotové cigarety do řad jako v originální krabičce — do krabičky nebo zip sáčku. Zařazuje se za plnicí stroj.'],
+    'Wraps the pack in film: roll, feed and cut — all on one machine.': ['Envuelve la cajetilla en film: bobina, alimentación y corte, todo en una máquina.', 'Τυλίγει το πακέτο με μεμβράνη: ρολό, τροφοδοσία και κοπή — όλα σε μία μηχανή.', 'Balí krabičku do fólie: role, podávání a řez — vše na jednom stroji.'],
+    '24 V auger system with two motors: shreds and feeds tobacco evenly. Fits all our machines.': ['Sistema de sinfín de 24 V con dos motores: desmenuza y alimenta el tabaco de forma uniforme. Compatible con todas nuestras máquinas.', 'Σύστημα κοχλία 24 V με δύο μοτέρ: θρυμματίζει και τροφοδοτεί ομοιόμορφα τον καπνό. Ταιριάζει σε όλες τις μηχανές μας.', 'Šnekový systém 24 V se dvěma motory: drtí a rovnoměrně podává tabák. Hodí se ke všem našim strojům.'],
+    'Auger': ['Sinfín', 'Κοχλίας', 'Šnek'],
+    'Tube magazine': ['Cargador de tubos', 'Αποθήκη σωληναρίων', 'Zásobník dutinek'],
+    'Piston · nozzle': ['Pistón · boquilla', 'Έμβολο · ακροφύσιο', 'Píst · tryska'],
+    'Tray': ['Bandeja', 'Δίσκος', 'Zásobník']
+  };
+  for (var k2 in D2) if (D[k2]) D[k2] = D[k2].concat(D2[k2]);
   var norm = function (s) { return s.replace(/ /g, ' ').replace(/\s+/g, ' ').trim(); };
   var N = {}; for (var k in D) N[norm(k)] = D[k];
 
   var lang = 'en';
-  var t = function (s) { if (lang === 'en') return s; var r = N[norm(String(s))]; return r ? r[SUP.indexOf(lang) - 1] : s; };
+  var t = function (s) { if (lang === 'en') return s; var r = N[norm(String(s))]; return (r && r[SUP.indexOf(lang) - 1]) || s; };
   window.t = t;
   window.tbxFmt = function (n) { return n.toLocaleString(LOC[lang]); };
 
