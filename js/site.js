@@ -1,11 +1,13 @@
 /* TOBRIX — catálogo, ficha, vídeos, cabeçalho. Sem laço contínuo: só eventos e IntersectionObserver. */
-(() => {
+window.TBX_PRONTO.then(() => {
+  const t = window.t;
+  const quandoCarregar = (f) => (document.readyState === 'complete' ? f() : addEventListener('load', f));
   const TEL = '+380932651714';
   const wa = (t) => `https://wa.me/${TEL.slice(1)}?text=${encodeURIComponent(t)}`;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fmt = (n) => n.toLocaleString('en-GB');
+  const fmt = (n) => window.tbxFmt(n);
 
   // Catalogue 01–12 (type, pcs/h, price in EUR converted from USD at 0.92115, rounded to 50).
   const T = {
@@ -28,25 +30,30 @@
     { n: '11', nome: 'Wrapping machine', sub: 'wraps the pack in film', c: 'pak', v: 500, p: 2300, vid: 1 },
     { n: '12', nome: 'Shredder hopper', sub: '24 V auger · two motors', c: 'aks', v: 0, p: 500 },
   ];
-  const preco = (m) => m.p ? `${fmt(m.p)}<small>&nbsp;€</small>` : 'Price on request';
+  const preco = (m) => m.p ? `${fmt(m.p)}<small>&nbsp;€</small>` : t('Price on request');
   const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+
+  // names, sub-lines, texts in the visitor's language; WhatsApp text stays English for the seller
+  const nomeEN = (m) => m.nomeEN || m.nome;
+  M.forEach((m) => { m.nomeEN = m.nome; m.nome = t(m.nome); if (m.sub) m.sub = t(m.sub); });
+  Object.keys(T).forEach((k) => { T[k] = t(T[k]); });
 
   /* ---- grelha ---- */
   const grelha = $('[data-grelha]');
   grelha.innerHTML = M.map((m, i) => `
-    <button class="m" data-i="${i}" data-c="${m.c}" aria-label="TOBRIX No. ${m.n}, ${m.nome}: details">
+    <button class="m" data-i="${i}" data-c="${m.c}" aria-label="TOBRIX ${t('No.')} ${m.n}, ${m.nome}: ${t('details')}">
       <div class="m-foto${m.real ? ' real' : m.ph ? ' ph' : ''}">
         <img src="img/m/${m.n}-s.webp?v=3" srcset="img/m/${m.n}-s.webp?v=3 480w, img/m/${m.n}.webp?v=3 1200w" sizes="(max-width:720px) 46vw, (max-width:1080px) 46vw, 31vw" width="480" height="600" alt="" loading="lazy" decoding="async">
-        <span class="m-n">No. ${m.n}</span>
-        ${m.vid ? `<span class="m-video">${play}<span>Video</span></span>` : ''}
+        <span class="m-n">${t('No.')} ${m.n}</span>
+        ${m.vid ? `<span class="m-video">${play}<span>${t('Video')}</span></span>` : ''}
       </div>
       <div class="m-info">
         <h3 class="m-nome">${m.nome}</h3>
         ${m.sub ? `<p class="m-sub">${m.sub}</p>` : ''}
-        ${m.v ? `<p class="m-vel">${fmt(m.v)} pcs/h</p>` : ''}
+        ${m.v ? `<p class="m-vel">${fmt(m.v)} ${t('pcs/h')}</p>` : ''}
         <p class="m-preco${m.p ? '' : ' q'}">${preco(m)}</p>
       </div>
-      <span class="m-ver">Details and order <svg viewBox="0 0 24 24"><use href="#i-seta"/></svg></span>
+      <span class="m-ver">${t('Details and order')} <svg viewBox="0 0 24 24"><use href="#i-seta"/></svg></span>
     </button>`).join('');
   const cards = $$('.m', grelha);
 
@@ -84,15 +91,15 @@
     atual = i; const m = M[i];
     const pinta = () => {
       fm.classList.toggle('real', !!(m.real || m.ph));
-      fimg.src = `img/m/${m.n}.webp?v=3`; fimg.alt = `TOBRIX No. ${m.n}: ${m.nome}`;
+      fimg.src = `img/m/${m.n}.webp?v=3`; fimg.alt = `TOBRIX ${t('No.')} ${m.n}: ${m.nome}`;
       fvid.pause(); fvid.hidden = true; fvid.removeAttribute('src'); fimg.hidden = false;
       fplay.hidden = !m.vid;
-      $('[data-fn]').textContent = `TOBRIX · No. ${m.n}`;
-      $('[data-ftel]').href = wa(`Hello TOBRIX, I'm interested in machine No. ${m.n} (${m.nome}). Price and delivery to my country, please.`);
+      $('[data-fn]').textContent = `TOBRIX · ${t('No.')} ${m.n}`;
+      $('[data-ftel]').href = wa(`Hello TOBRIX, I'm interested in machine No. ${m.n} (${nomeEN(m)}). Price and delivery to my country, please.`);
       $('[data-fnome]').textContent = m.nome;
-      $('[data-fsub]').textContent = m.sub || { nab: 'Cigarette tube filling machine', ukl: 'Loading into packs', pak: 'Film wrapping', aks: 'Accessory for all machines' }[m.c];
+      $('[data-fsub]').textContent = m.sub || t({ nab: 'Cigarette tube filling machine', ukl: 'Loading into packs', pak: 'Film wrapping', aks: 'Accessory for all machines' }[m.c]);
       $('[data-fvel]').hidden = !m.v; $('[data-fv]').textContent = m.v ? fmt(m.v) : '';
-      $('[data-fp]').innerHTML = m.p ? `${fmt(m.p)} €` : 'on request';
+      $('[data-fp]').innerHTML = m.p ? `${fmt(m.p)} €` : t('on request');
       $('[data-ftxt]').textContent = T[m.c];
       const k = lista.indexOf(i);
       $('[data-fpos]').textContent = `${k + 1} / ${lista.length}`;
@@ -152,14 +159,14 @@
     if (eixo === 'y' && ar <= 0 && dy > 120 && innerWidth <= 720) fecha();
   });
   const h = location.hash.match(/^#m(\d\d)$/);
-  if (h) { const i = M.findIndex((m) => m.n === h[1]); if (i >= 0) addEventListener('load', () => abre(i)); }
+  if (h) { const i = M.findIndex((m) => m.n === h[1]); if (i >= 0) quandoCarregar(() => abre(i)); }
 
   /* ---- vídeos ---- */
   const VID = M.filter((m) => m.vid).map((m) => m.n);
   const fita = $('[data-fita]');
   fita.innerHTML = VID.map((n) => { const m = M.find((x) => x.n === n);
     return `<figure class="v"><div class="v-ecra"><video muted loop playsinline preload="none" poster="video/tov/${n}.webp?v=2" data-src="video/tov/${n}.mp4?v=2"></video></div>
-      <figcaption><span>No. ${n} · ${m.nome.toLowerCase()}${m.v ? ' · ' + fmt(m.v) + ' pcs/h' : ''}</span><button data-abre="${M.indexOf(m)}">Details →</button></figcaption></figure>`; }).join('');
+      <figcaption><span>${t('No.')} ${n} · ${m.nome.toLowerCase()}${m.v ? ' · ' + fmt(m.v) + ' ' + t('pcs/h') : ''}</span><button data-abre="${M.indexOf(m)}">${t('Details →')}</button></figcaption></figure>`; }).join('');
   fita.addEventListener('click', (e) => { const b = e.target.closest('[data-abre]'); if (b) abre(+b.dataset.abre); });
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
@@ -196,7 +203,7 @@
   /* ---- menu de ecrã inteiro (telemóvel) ---- */
   const menu = $('[data-menu]'), mb = $('[data-menu-botao]');
   let menuAberto = false;
-  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp?v=3" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>No. ${m.n}${m.v ? ' · ' + fmt(m.v) + ' pcs/h' : ''}</small></span><em>${m.p ? fmt(m.p) + ' €' : 'ask'}</em></button>`).join('');
+  $('[data-menu-lista]').innerHTML = M.map((m, i) => `<button data-i="${i}" style="transition-delay:${60 + i * 30}ms"><img src="img/m/${m.n}-s.webp?v=3" alt="" width="52" height="52" loading="lazy"><span>${m.nome}<small>${t('No.')} ${m.n}${m.v ? ' · ' + fmt(m.v) + ' ' + t('pcs/h') : ''}</small></span><em>${m.p ? fmt(m.p) + ' €' : t('ask')}</em></button>`).join('');
   function menuSet(v) {
     menuAberto = v; mb.setAttribute('aria-expanded', v);
     document.documentElement.classList.toggle('menu-on', v);
@@ -212,8 +219,8 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuAberto) menuSet(false); });
   addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
   addEventListener('resize', () => { medir(); quadro(); });
-  addEventListener('load', () => { medir(); quadro(); });
+  quandoCarregar(() => { medir(); quadro(); });
   medir(); quadro();
 
   $$('[data-topo-link]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); }));
-})();
+});
